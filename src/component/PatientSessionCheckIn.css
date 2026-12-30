@@ -1,0 +1,152 @@
+.checkin-mj {
+  padding: calc(12px + var(--mj-safe-top)) clamp(1rem, 4vw, 1.5rem) calc(28px + var(--mj-safe-bottom));
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background: #e8f2fc;
+}
+
+.checkin-mj-inner {
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 24px - var(--mj-safe-top) - var(--mj-safe-bottom));
+}
+
+.checkin-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.35rem;
+}
+
+.checkin-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.checkin-progress .seg {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: background 0.2s, width 0.2s, border-radius 0.2s;
+}
+
+.checkin-progress .seg.done {
+  background: #7c3aed;
+}
+
+.checkin-progress .seg.current {
+  width: 36px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed 0%, #14b8a6 100%);
+}
+
+.checkin-hero-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.1rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #7c3aed 0%, #14b8a6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.28);
+}
+
+.checkin-hero-icon svg {
+  width: 40px;
+  height: 40px;
+  color: #fff;
+}
+
+.checkin-greet {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  text-align: center;
+}
+
+.checkin-mj h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 4vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.checkin-lead {
+  margin: 0 0 1.35rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #64748b;
+  text-align: center;
+}
+
+.checkin-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checkin-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.checkin-choice:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.checkin-choice:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.checkin-choice .chev {
+  flex-shrink: 0;
+  color: #14b8a6;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.checkin-choice:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.checkin-footer-spacer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkin-choice {
+    transition: none;
+  }
+  .checkin-choice:hover:not(:disabled) {
+    transform: none;
+  }
+}

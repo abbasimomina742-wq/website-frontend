@@ -1,0 +1,24 @@
+.settings-mj {
+  padding: calc(8px + var(--mj-safe-top)) 16px 24px;
+}
+
+.set-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.set-head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.set-card {
+  padding: 1.25rem !important;
+}
+
+.set-card .mj-btn-primary {
+  margin-top: 1rem;
+}
+

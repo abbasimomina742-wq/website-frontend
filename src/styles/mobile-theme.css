@@ -1,0 +1,410 @@
+/* App shell + design tokens (mockups inform style, not viewport width) */
+:root {
+  --mj-bg: #e8f0fe;
+  --mj-bg-soft: linear-gradient(180deg, #eef4ff 0%, #e4ecfc 45%, #dfe8f8 100%);
+  --mj-card: #ffffff;
+  --mj-text: #1a2744;
+  --mj-text-muted: #5c6b8a;
+  --mj-teal: #14b8a6;
+  --mj-purple: #7c3aed;
+  --mj-purple-deep: #5b21b6;
+  --mj-gradient: linear-gradient(135deg, #7c3aed 0%, #4f46e5 45%, #06b6d4 100%);
+  --mj-gradient-btn: linear-gradient(90deg, #7c3aed 0%, #2563eb 55%, #0891b2 100%);
+  --mj-radius-lg: 20px;
+  --mj-radius-md: 14px;
+  --mj-radius-pill: 999px;
+  --mj-shadow: 0 8px 28px rgba(30, 58, 95, 0.1);
+  /* Full-viewport shell; --mj-maxw used for modals / sticky bars */
+  --mj-maxw: 100%;
+  --mj-safe-top: env(safe-area-inset-top, 0px);
+  --mj-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mj-app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  background: var(--mj-bg-soft);
+  color: var(--mj-text);
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.1rem clamp(1rem, 3vw, 1.75rem) 1.75rem;
+}
+
+.mj-card {
+  background: var(--mj-card);
+  border-radius: var(--mj-radius-lg);
+  box-shadow: var(--mj-shadow);
+}
+
+.mj-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: var(--mj-radius-pill);
+  background: var(--mj-gradient-btn);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+}
+
+.mj-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.mj-btn-ghost {
+  background: #fff !important;
+  color: var(--mj-text) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.mj-icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #fff !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--mj-text) !important;
+}
+
+/* Balances three-column headers after removing the back control */
+.mj-header-spacer {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.mj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--mj-radius-pill);
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.mj-chip.on {
+  border-color: var(--mj-purple);
+  background: #f5f3ff;
+  color: var(--mj-purple-deep);
+}
+
+.mj-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.5rem;
+  border-radius: var(--mj-radius-md);
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.mj-input-wrap {
+  position: relative;
+}
+
+.mj-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.45;
+  font-size: 0.95rem;
+}
+
+.mj-subtitle {
+  color: var(--mj-text-muted);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+.mj-link {
+  color: var(--mj-teal);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Larger screens: typical website density (not cramped mobile type) */
+@media (min-width: 768px) {
+  .mj-app-shell {
+    padding-top: 1.35rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .home-mj .home-titles h1 {
+    font-size: 1.55rem;
+  }
+  .home-mj .home-titles p {
+    font-size: 0.84rem;
+  }
+  .home-mj.home-dash .home-dash-name {
+    font-size: clamp(1.55rem, 3.2vw, 1.75rem);
+  }
+  .home-mj.home-dash .home-dash-metrics {
+    gap: 14px;
+  }
+  .home-mj.home-dash .home-metric-value {
+    font-size: 1.45rem;
+  }
+  .home-mj.home-dash .home-dash-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .login-mj .login-mj-head h1 {
+    font-size: 2rem;
+  }
+  .login-mj .login-mj-card.mj-card {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .login-mj .role-tab {
+    font-size: 0.85rem;
+    padding: 0.75rem 0.5rem !important;
+  }
+
+  .patients-mj .pl-title,
+  .hub-mj .hub-titles h1,
+  .settings-mj .set-head h1,
+  .plib-mj .plib-head h1,
+  .addpt-mj .addpt-head h1,
+  .photos-mj .photos-head h1,
+  .quizpool-mj .qp-head h1,
+  .pdash-mj .pdash-top h1,
+  .admin-mj .admin-titles h1 {
+    font-size: 1.55rem;
+  }
+}
+
+/* ─── Shared “website” shell (Library catalog, etc.) ─── */
+.web-dashboard {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #f1f5f9;
+  color: var(--mj-text);
+}
+
+.web-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #e2e8f0;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.web-sidebar .logo-section {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--mj-radius-md);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.web-sidebar .nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.web-sidebar .nav-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.85rem !important;
+  border-radius: 10px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background 0.15s, color 0.15s;
+}
+
+.web-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+.web-sidebar .nav-link.active {
+  background: rgba(99, 102, 241, 0.35) !important;
+  color: #fff !important;
+}
+
+.web-sidebar .nav-link.logout {
+  margin-top: auto;
+  color: #94a3b8 !important;
+}
+
+.web-main {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+}
+
+.web-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.web-header h1 span {
+  color: #6366f1;
+}
+
+.login-mj-aside {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .web-dashboard {
+    flex-direction: column;
+  }
+
+  .web-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .web-sidebar .logo-section {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+
+  .web-sidebar .nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .web-sidebar .nav-link {
+    flex: 1 1 auto;
+    min-width: calc(50% - 4px);
+    text-align: center;
+    font-size: 0.8rem !important;
+  }
+
+  .web-sidebar .nav-link.logout {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mj-app-shell {
+    padding-left: clamp(1.25rem, 4vw, 2.25rem);
+    padding-right: clamp(1.25rem, 4vw, 2.25rem);
+  }
+
+  .login-mj-aside {
+    display: block;
+    padding: 2rem 1rem 2rem 0;
+    text-align: left;
+  }
+
+  .login-mj-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(360px, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .login-mj-aside .login-kicker {
+    font-size: 0.75rem;
+  }
+
+  .login-mj-aside h1 {
+    font-size: 2.25rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .login-mj-aside .mj-subtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 28ch;
+  }
+
+  .login-mj-panel .login-mj-head {
+    display: none;
+  }
+
+  .signup-mj .signup-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(340px, 1fr);
+    gap: 2rem;
+    align-items: start;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .signup-banner {
+    text-align: left;
+    padding: 1.5rem 0;
+  }
+
+  .signup-banner h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--mj-text);
+  }
+
+  .signup-banner p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--mj-text-muted);
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+
+  .signup-mj .signup-stack {
+    align-self: stretch;
+    width: 100%;
+  }
+}
